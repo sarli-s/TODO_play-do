@@ -1,0 +1,16 @@
+.stats, .stats-placeholder {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 14px 24px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 1rem;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  min-height: 52px;
+
+  span { display: flex; align-items: center; gap: 6px; }
+}
