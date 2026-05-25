@@ -3,12 +3,12 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from app.database import get_db
 from app import models
+from app.ai_scorer import score_task
 
 router = APIRouter()
 
 class TaskCreate(BaseModel):
     title: str
-    xp_reward: int = 10
     owner_id: int
 
 class TaskOut(BaseModel):
@@ -29,7 +29,8 @@ def get_tasks(owner_id: int, db: Session = Depends(get_db)):
 
 @router.post("/", response_model=TaskOut)
 def create_task(task: TaskCreate, db: Session = Depends(get_db)):
-    db_task = models.Task(**task.model_dump())
+    xp_reward = score_task(task.title)
+    db_task = models.Task(title=task.title, owner_id=task.owner_id, xp_reward=xp_reward)
     db.add(db_task)
     db.commit()
     db.refresh(db_task)
